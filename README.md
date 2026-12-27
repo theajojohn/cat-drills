@@ -10,7 +10,7 @@ Pick a game, answer 10 sums, and see your score. Nothing is saved.
 
 - `index.html`: the three screens
 - `style.css`: how it looks
-- `skills.js`: makes the sums. New skills go here
+- `skills/`: one file per game. `setup.js` explains how to add one
 - `game.js`: runs a round
 
 To play it on your computer, open `index.html` in a browser.
