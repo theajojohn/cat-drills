@@ -1,12 +1,36 @@
-// Loaded before the games. Each game file adds itself to SKILLS.
+// The list on the first screen. A game's own file, skills/<id>.js, is loaded
+// only when someone picks it.
 //
-// A game has a name, an example, and a make(index) that returns one new
-// question. index is the question's place in the round, starting at 0.
+// To add a game: add a line here, then make its file. The file sets
+// SKILLS["<id>"] to an object with make(index), which returns one new question.
+// index is the question's place in the round, starting at 0.
 // A question has the text to show, the answer, and the worked line for a miss.
 // Set stacked to true to show the numbers one below the other.
-//
-// To add a game: make a new file in this folder, then add its line to index.html.
+const SKILL_LIST = [
+  { id: "add-two", name: "Add two numbers", example: "78 + 86" },
+  { id: "add-list", name: "Add a long list", example: "44 + 18 + 64" },
+  { id: "add-big", name: "Add big numbers in parts", example: "2436 + 1523 + 3347" },
+];
+
+// Loaded games, by id.
 const SKILLS = {};
+
+// Game files use the same ?v= number as this file, so versions never mix.
+const VERSION = new URL(document.currentScript.src).search;
+
+function loadSkill(id) {
+  if (SKILLS[id]) return Promise.resolve(SKILLS[id]);
+  return new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = `skills/${id}.js${VERSION}`;
+    script.onload = () => resolve(SKILLS[id]);
+    script.onerror = () => {
+      script.remove();
+      reject(new Error(`Could not load ${id}`));
+    };
+    document.head.append(script);
+  });
+}
 
 function randomBetween(min, max) {
   return min + Math.floor(Math.random() * (max - min + 1));

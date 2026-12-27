@@ -1,6 +1,4 @@
-SKILLS.addBig = {
-  name: "Add big numbers in parts",
-  example: "2436 + 1523 + 3347",
+SKILLS["add-big"] = {
   make(index) {
     // The first five sums have two numbers, the rest have three.
     const numbers = Array.from({ length: index < 5 ? 2 : 3 }, () =>

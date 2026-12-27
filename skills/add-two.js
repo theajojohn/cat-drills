@@ -1,6 +1,4 @@
-SKILLS.addTwo = {
-  name: "Add two numbers",
-  example: "78 + 86",
+SKILLS["add-two"] = {
   make() {
     // Two-digit numbers that cross 100, with no easy round numbers.
     let a, b;

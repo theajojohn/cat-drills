@@ -8,7 +8,7 @@ let skill = null;
 let questions = [];
 let results = [];
 let typed = "";
-let state = "start"; // start, typing, right, wrong, end
+let state = "start"; // start, loading, typing, right, wrong, end
 
 function showScreen(id) {
   for (const name of ["start", "play", "end"]) $(name).hidden = name !== id;
@@ -23,8 +23,22 @@ function makeRound() {
   return round;
 }
 
+async function openGame(id) {
+  if (state !== "start") return;
+  state = "loading";
+  $("pick").textContent = "Loading…";
+  try {
+    skill = await loadSkill(id);
+    startRound();
+  } catch {
+    state = "start";
+    $("pick").textContent = "Could not load the game. Check your internet and tap again.";
+  }
+}
+
 function chooseGame() {
   state = "start";
+  $("pick").textContent = "Pick a game to start";
   showScreen("start");
 }
 
@@ -96,17 +110,14 @@ function pressKey(key) {
   $("answer").textContent = typed;
 }
 
-for (const option of Object.values(SKILLS)) {
+for (const option of SKILL_LIST) {
   const button = document.createElement("button");
   const name = document.createElement("b");
   const example = document.createElement("span");
   name.textContent = option.name;
   example.textContent = option.example;
   button.append(name, example);
-  button.addEventListener("click", () => {
-    skill = option;
-    startRound();
-  });
+  button.addEventListener("click", () => openGame(option.id));
   $("skills").append(button);
 }
 $("again-button").addEventListener("click", startRound);
@@ -120,7 +131,7 @@ $("keypad").addEventListener("click", (event) => {
 // A computer keyboard works too.
 document.addEventListener("keydown", (event) => {
   if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
-  if (state === "start") return;
+  if (state === "start" || state === "loading") return;
   if (state === "end" && document.activeElement.tagName === "BUTTON") return;
   if (event.key === "Enter") {
     event.preventDefault();
