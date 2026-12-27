@@ -8,6 +8,7 @@ let skill = null;
 let questions = [];
 let results = [];
 let typed = "";
+let nextTimer = 0;
 let state = "start"; // start, loading, typing, right, wrong, end
 
 function showScreen(id) {
@@ -37,6 +38,8 @@ async function openGame(id) {
 }
 
 function chooseGame() {
+  clearTimeout(nextTimer);
+  $("leave-dialog").close();
   state = "start";
   $("pick").textContent = "Pick a game to start";
   showScreen("start");
@@ -83,7 +86,7 @@ function checkAnswer() {
   if (isRight) {
     state = "right";
     $("feedback").textContent = "Correct";
-    setTimeout(goOn, RIGHT_PAUSE_MS);
+    nextTimer = setTimeout(goOn, RIGHT_PAUSE_MS);
   } else {
     state = "wrong";
     $("feedback").textContent = question.worked;
@@ -97,6 +100,7 @@ function goOn() {
     showQuestion();
   } else {
     state = "end";
+    $("leave-dialog").close();
     $("score").textContent = `${results.filter(Boolean).length} out of ${ROUND_LENGTH}`;
     showScreen("end");
   }
@@ -122,6 +126,9 @@ for (const option of SKILL_LIST) {
 }
 $("again-button").addEventListener("click", startRound);
 $("choose-button").addEventListener("click", chooseGame);
+$("home-button").addEventListener("click", () => $("leave-dialog").showModal());
+$("stay-button").addEventListener("click", () => $("leave-dialog").close());
+$("leave-button").addEventListener("click", chooseGame);
 $("next-button").addEventListener("click", goOn);
 $("keypad").addEventListener("click", (event) => {
   const button = event.target.closest("button");
@@ -131,7 +138,7 @@ $("keypad").addEventListener("click", (event) => {
 // A computer keyboard works too.
 document.addEventListener("keydown", (event) => {
   if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
-  if (state === "start" || state === "loading") return;
+  if (state === "start" || state === "loading" || $("leave-dialog").open) return;
   if (state === "end" && document.activeElement.tagName === "BUTTON") return;
   if (event.key === "Enter") {
     event.preventDefault();
