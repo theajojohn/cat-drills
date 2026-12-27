@@ -19,7 +19,11 @@ SKILLS["subtract"] = {
     return {
       text: `${a} − ${b}`,
       answer: a - b,
-      worked: `${b} → ${stop} → ${a}: ${stop - b} + ${a - stop} = ${a - b}`,
+      steps: [
+        { text: `${b} to ${stop}`, answer: stop - b },
+        { text: `${stop} to ${a}`, answer: a - stop },
+        { text: `${stop - b} + ${a - stop}`, answer: a - b },
+      ],
     };
   },
 };

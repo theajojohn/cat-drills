@@ -4,16 +4,19 @@ Read this first, then open only the file and function you need.
 
 | To change | Go to |
 |---|---|
-| One game's sums, difficulty or worked line | `skills/<id>.js`, `make()` |
+| One game's sums, difficulty or small steps | `skills/<id>.js`, `make()` |
 | Game names, examples, order on the first screen | `skills/setup.js`, `SKILL_LIST` |
 | How a game file is loaded | `skills/setup.js`, `loadSkill()` |
-| Sums per round, pause after a right answer, longest answer | `game.js`, constants at the top |
+| Sums per round, pause after an answer, longest answer | `game.js`, constants at the top |
 | Tapping a game, "Loading" and "Could not load" text | `game.js`, `openGame()` |
 | Going back to the game list | `game.js`, `chooseGame()` |
-| Showing a sum | `game.js`, `showQuestion()` |
+| Showing the next sum | `game.js`, `showNextSum()` |
+| Small steps after a miss | `game.js`, `startSteps()` and `showStep()` |
+| How a sum or step looks on screen | `game.js`, `showQuestion()` |
 | Progress dots | `game.js`, `showDots()` |
 | Marking an answer | `game.js`, `checkAnswer()` |
-| Next sum, final score | `game.js`, `goOn()` |
+| Next step or sum | `game.js`, `goOn()` |
+| Skip button, final score | `game.js`, `finishSum()` |
 | Keypad and computer keyboard | `game.js`, `pressKey()` and the listeners at the end |
 | Screens, buttons, "Leave this round?" box | `index.html` |
 | Colours (light and dark) | `style.css`, `:root` at the top |

@@ -1,5 +1,5 @@
 const ROUND_LENGTH = 10;
-const RIGHT_PAUSE_MS = 600;
+const PAUSE_MS = 600;
 const MAX_DIGITS = 5;
 
 const $ = (id) => document.getElementById(id);
@@ -7,9 +7,12 @@ const $ = (id) => document.getElementById(id);
 let skill = null;
 let questions = [];
 let results = [];
+let current = null; // the sum or small step on screen
+let steps = []; // small steps for a missed sum, empty when no help is on
+let stepIndex = 0;
 let typed = "";
 let nextTimer = 0;
-let state = "start"; // start, loading, typing, right, wrong, end
+let state = "start"; // start, loading, typing, right, missed, wrong, end
 
 function showScreen(id) {
   for (const name of ["start", "play", "end"]) $(name).hidden = name !== id;
@@ -49,23 +52,44 @@ function startRound() {
   questions = makeRound();
   results = [];
   showScreen("play");
-  showQuestion();
+  showNextSum();
 }
 
-function showQuestion() {
+function showNextSum() {
+  steps = [];
+  $("help").hidden = true;
+  $("count").textContent = `${results.length + 1} of ${ROUND_LENGTH}`;
+  showQuestion(questions[results.length]);
+  showDots();
+}
+
+// After a miss, the sum is asked again in small steps.
+function startSteps() {
+  steps = current.steps;
+  stepIndex = 0;
+  $("missed").textContent = `${current.text.replaceAll("\n", " ")} is not ${Number(typed)}`;
+  $("help").hidden = false;
+  showStep();
+}
+
+function showStep() {
+  showQuestion(steps[stepIndex]);
+  $("feedback").textContent = `Step ${stepIndex + 1} of ${steps.length}`;
+}
+
+// Shows a sum or a small step, ready for an answer.
+function showQuestion(question) {
   state = "typing";
   typed = "";
-  const question = questions[results.length];
+  current = question;
   $("sum").textContent = question.text;
-  $("sum").classList.toggle("stacked", Boolean(question.stacked));
+  $("sum").classList.toggle("stacked", question.text.includes("\n"));
   $("sum").classList.toggle("tall", question.text.split("\n").length > 3);
-  $("count").textContent = `${results.length + 1} of ${ROUND_LENGTH}`;
   $("answer").textContent = "";
   $("answer").className = "answer";
   $("feedback").textContent = "";
   $("keypad").hidden = false;
   $("next-button").hidden = true;
-  showDots();
 }
 
 function showDots() {
@@ -78,26 +102,39 @@ function showDots() {
 
 function checkAnswer() {
   if (typed === "") return;
-  const question = questions[results.length];
-  const isRight = Number(typed) === question.answer;
-  results.push(isRight);
-  showDots();
+  const isRight = Number(typed) === current.answer;
+  const isStep = steps.length > 0;
+  if (!isStep) {
+    // Only the first try counts for the score.
+    results.push(isRight);
+    showDots();
+  }
   $("answer").classList.add(isRight ? "right" : "wrong");
   if (isRight) {
     state = "right";
     $("feedback").textContent = "Correct";
-    nextTimer = setTimeout(goOn, RIGHT_PAUSE_MS);
+    nextTimer = setTimeout(goOn, PAUSE_MS);
+  } else if (!isStep) {
+    state = "missed";
+    nextTimer = setTimeout(startSteps, PAUSE_MS);
   } else {
     state = "wrong";
-    $("feedback").textContent = question.worked;
+    $("feedback").textContent = `${current.text.replaceAll("\n", " ")} = ${current.answer}`;
     $("keypad").hidden = true;
     $("next-button").hidden = false;
   }
 }
 
 function goOn() {
+  stepIndex += 1;
+  if (stepIndex < steps.length) showStep();
+  else finishSum();
+}
+
+function finishSum() {
+  clearTimeout(nextTimer);
   if (results.length < ROUND_LENGTH) {
-    showQuestion();
+    showNextSum();
   } else {
     state = "end";
     $("leave-dialog").close();
@@ -130,6 +167,7 @@ $("home-button").addEventListener("click", () => $("leave-dialog").showModal());
 $("stay-button").addEventListener("click", () => $("leave-dialog").close());
 $("leave-button").addEventListener("click", chooseGame);
 $("next-button").addEventListener("click", goOn);
+$("skip-button").addEventListener("click", finishSum);
 $("keypad").addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (button) pressKey(button.dataset.key);

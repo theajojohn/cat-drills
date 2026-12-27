@@ -7,7 +7,7 @@ A small mental maths game for your phone. There are four games:
 - Add big numbers in parts: thousands, then hundreds, then the last two digits
 - Subtract by counting up from the smaller number
 
-Pick a game, answer 10 sums, and see your score. Nothing is saved.
+Pick a game, answer 10 sums, and see your score. If you miss one, the game asks it again in small steps, or you can skip them. Nothing is saved.
 
 - `index.html`: the three screens
 - `style.css`: how it looks

@@ -4,8 +4,9 @@
 // To add a game: add a line here, then make its file. The file sets
 // SKILLS["<id>"] to an object with make(index), which returns one new question.
 // index is the question's place in the round, starting at 0.
-// A question has the text to show, the answer, and the worked line for a miss.
-// Set stacked to true to show the numbers one below the other.
+// A question has the text to show, the answer, and the steps to ask after a miss.
+// Each step has its own text and answer; the last step gives the sum's answer.
+// Put "\n" in a text to show the numbers one below the other.
 const SKILL_LIST = [
   { id: "add-two", name: "Add two numbers", example: "78 + 86" },
   { id: "add-list", name: "Add a long list", example: "44 + 18 + 64" },

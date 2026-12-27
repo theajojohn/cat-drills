@@ -6,7 +6,16 @@ SKILLS["add-two"] = {
       a = randomBetween(21, 99);
       b = randomBetween(21, 99);
     } while (a + b <= 100 || a % 10 === 0 || b % 10 === 0);
-    const text = `${a} + ${b}`;
-    return { text, answer: a + b, worked: `${text} = ${a + b}` };
+    // Add the units of the second number first, then its tens.
+    const units = b % 10;
+    const tens = b - units;
+    return {
+      text: `${a} + ${b}`,
+      answer: a + b,
+      steps: [
+        { text: `${a} + ${units}`, answer: a + units },
+        { text: `${a + units} + ${tens}`, answer: a + b },
+      ],
+    };
   },
 };

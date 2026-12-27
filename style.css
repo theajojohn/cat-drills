@@ -58,6 +58,10 @@ p { margin: 10px 0 0; font-size: 18px; color: var(--muted); }
 .dots .right { background: var(--main); border-color: var(--main); }
 .dots .wrong { border-color: var(--wrong); }
 
+.help { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; }
+.help button { height: 44px; padding: 0 18px; font-size: 16px; }
+.help span { line-height: 1.25; }
+
 .sum { font-size: clamp(48px, 16vw, 68px); font-weight: 700; line-height: 1.1; white-space: pre; }
 .sum.stacked { font-size: clamp(36px, 7vh, 54px); text-align: right; }
 .sum.stacked.tall { font-size: clamp(30px, 5.6vh, 48px); }
@@ -106,3 +110,12 @@ dialog h2 { margin: 0 0 20px; font-size: 24px; text-align: center; }
 .skills span { display: block; margin-top: 4px; font-size: 17px; color: var(--muted); }
 .primary, .keypad .ok { background: var(--main); border-color: var(--main); color: var(--on-main); }
 .primary:active, .keypad .ok:active { opacity: .8; }
+
+/* Short phones */
+@media (max-height: 620px) {
+  main { padding-top: 14px; padding-bottom: 12px; }
+  .help { margin-top: 0; }
+  .answer { height: 48px; margin-top: 6px; font-size: 36px; line-height: 44px; }
+  .feedback { margin-top: 4px; }
+  .sum.stacked.tall { font-size: 28px; }
+}
