@@ -11,6 +11,7 @@ let current = null; // the sum or small step on screen
 let steps = []; // small steps for a missed sum, empty when no help is on
 let stepIndex = 0;
 let typed = "";
+let tappedTurn = ""; // Rise or Fall, for sums that ask for one
 let nextTimer = 0;
 let state = "start"; // start, loading, typing, right, missed, wrong, end
 
@@ -37,6 +38,7 @@ async function openGame(id) {
   } catch {
     state = "start";
     $("pick").textContent = "Could not load the game. Check your internet and tap again.";
+    window.scrollTo(0, 0);
   }
 }
 
@@ -67,7 +69,8 @@ function showNextSum() {
 function startSteps() {
   steps = current.steps;
   stepIndex = 0;
-  $("missed").textContent = `${current.text.replaceAll("\n", " ")} is not ${Number(typed)}`;
+  const text = current.text.replaceAll("\n", " ");
+  $("missed").textContent = current.choices ? `Not ${typed}` : `${text} is not ${withUnit(Number(typed), tappedTurn)}`;
   $("help").hidden = false;
   showStep();
 }
@@ -81,15 +84,42 @@ function showStep() {
 function showQuestion(question) {
   state = "typing";
   typed = "";
+  tappedTurn = "";
   current = question;
   $("sum").textContent = question.text;
   $("sum").classList.toggle("stacked", question.text.includes("\n"));
   $("sum").classList.toggle("tall", question.text.split("\n").length > 3);
+  // Text too wide for the screen gets a smaller size.
+  $("sum").classList.remove("long");
+  $("sum").classList.toggle("long", $("sum").offsetWidth > $("sum").parentElement.clientWidth);
+  $("hint").textContent = question.hint ?? "";
+  $("hint").hidden = !question.hint;
   $("answer").textContent = "";
   $("answer").className = "answer";
   $("feedback").textContent = "";
-  $("keypad").hidden = false;
+  $("answer").hidden = Boolean(question.choices);
+  $("keypad").hidden = Boolean(question.choices);
+  $("point-key").hidden = !question.point;
+  $("ok-key").hidden = Boolean(question.turn);
+  for (const key of document.querySelectorAll(".turn")) key.hidden = !question.turn;
+  showChoices(question.choices ?? []);
   $("next-button").hidden = true;
+}
+
+// Two answers to tap, in place of the keypad.
+function showChoices(choices) {
+  $("choices").hidden = choices.length === 0;
+  $("choices").replaceChildren(...choices.map((choice) => {
+    const button = document.createElement("button");
+    button.textContent = choice;
+    button.addEventListener("click", () => pressChoice(choice));
+    return button;
+  }));
+}
+
+// The answer as shown on screen, like "12% fall".
+function withUnit(answer, turn = "") {
+  return `${answer}${current.unit ?? ""} ${turn.toLowerCase()}`.trim();
 }
 
 function showDots() {
@@ -101,8 +131,10 @@ function showDots() {
 }
 
 function checkAnswer() {
-  if (typed === "") return;
-  const isRight = Number(typed) === current.answer;
+  if (typed === "" || typed === ".") return;
+  const isRight = current.choices
+    ? typed === current.answer
+    : Number(typed) === current.answer && tappedTurn === (current.turn ?? "");
   const isStep = steps.length > 0;
   if (!isStep) {
     // Only the first try counts for the score.
@@ -110,6 +142,9 @@ function checkAnswer() {
     showDots();
   }
   $("answer").classList.add(isRight ? "right" : "wrong");
+  if (current.choices) {
+    $("choices").children[current.choices.indexOf(typed)].className = isRight ? "right" : "wrong";
+  }
   if (isRight) {
     state = "right";
     $("feedback").textContent = "Correct";
@@ -119,8 +154,11 @@ function checkAnswer() {
     nextTimer = setTimeout(startSteps, PAUSE_MS);
   } else {
     state = "wrong";
-    $("feedback").textContent = `${current.text.replaceAll("\n", " ")} = ${current.answer}`;
+    $("feedback").textContent = current.choices
+      ? `Answer: ${current.answer}`
+      : `${current.text.replaceAll("\n", " ")} = ${withUnit(current.answer, current.turn)}`;
     $("keypad").hidden = true;
+    $("choices").hidden = true;
     $("next-button").hidden = false;
   }
 }
@@ -144,14 +182,35 @@ function finishSum() {
 }
 
 function pressKey(key) {
-  if (state !== "typing") return;
-  if (key === "Enter") return checkAnswer();
+  if (state !== "typing" || current.choices) return;
+  if (key === "Enter") return current.turn ? undefined : checkAnswer();
+  if (key === "Rise" || key === "Fall") return pressTurn(key);
   if (key === "Backspace") typed = typed.slice(0, -1);
   else if (/^[0-9]$/.test(key) && typed.length < MAX_DIGITS) typed += key;
-  $("answer").textContent = typed;
+  else if (key === "." && current.point && !typed.includes(".")) typed += key;
+  $("answer").textContent = typed && withUnit(typed);
+}
+
+function pressTurn(turn) {
+  if (!current.turn || typed === "") return;
+  tappedTurn = turn;
+  $("answer").textContent = withUnit(typed, turn);
+  checkAnswer();
+}
+
+function pressChoice(choice) {
+  if (state !== "typing") return;
+  typed = choice;
+  checkAnswer();
 }
 
 for (const option of SKILL_LIST) {
+  if (option.heading) {
+    const heading = document.createElement("h2");
+    heading.textContent = option.heading;
+    $("skills").append(heading);
+    continue;
+  }
   const button = document.createElement("button");
   const name = document.createElement("b");
   const example = document.createElement("span");
@@ -178,6 +237,14 @@ document.addEventListener("keydown", (event) => {
   if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
   if (state === "start" || state === "loading" || $("leave-dialog").open) return;
   if (state === "end" && document.activeElement.tagName === "BUTTON") return;
+  if (state === "typing" && current.choices) {
+    // 1 and 2 pick an answer. Enter works on the button in focus.
+    const choice = current.choices[Number(event.key) - 1];
+    if (choice) pressChoice(choice);
+    return;
+  }
+  const turn = { r: "Rise", f: "Fall" }[event.key.toLowerCase()];
+  if (turn) return pressKey(turn);
   if (event.key === "Enter") {
     event.preventDefault();
     if (state === "typing") pressKey("Enter");

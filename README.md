@@ -1,6 +1,6 @@
 # CAT Drills
 
-A small mental maths game for your phone. There are seven games:
+A small mental maths game for your phone. There are 13 games:
 
 - Add two numbers
 - Add a long list of 2-digit numbers
@@ -9,8 +9,14 @@ A small mental maths game for your phone. There are seven games:
 - Multiply by splitting: 34 × 12 is 34 × 10 plus 34 × 2
 - Multiply close to 100: 97 × 96 is 97 − 4, then 3 × 4, so 9312
 - Multiply using squares: 18 × 22 is 20 × 20 minus 2 × 2
+- Fractions to percentages: 47/72 is about 65%, and 187/61 is about 3.1
+- Which ratio is bigger: tap one
+- Change in a ratio: type the % change, then tap Rise or Fall
+- Fast squares: numbers near 50, near 100, ending in 5, and neighbours like 38² − 37²
+- Cubes of two-digit numbers
+- Square and cube roots, and sums like 1² + 2² + … + 9²
 
-Pick a game, answer 10 sums, and see your score. If you miss one, the game asks it again in small steps, or you can skip them. Nothing is saved.
+Pick a game, answer 10 questions, and see your score. If you miss one, the game asks it again in small steps, or you can skip them. Nothing is saved.
 
 - `index.html`: the three screens
 - `style.css`: how it looks

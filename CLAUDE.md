@@ -5,7 +5,7 @@ Read this first, then open only the file and function you need.
 | To change | Go to |
 |---|---|
 | One game's sums, difficulty or small steps | `skills/<id>.js`, `make()` |
-| Game names, examples, order on the first screen | `skills/setup.js`, `SKILL_LIST` |
+| Game names, examples, headings, order on the first screen | `skills/setup.js`, `SKILL_LIST` |
 | How a game file is loaded | `skills/setup.js`, `loadSkill()` |
 | Sums per round, pause after an answer, longest answer | `game.js`, constants at the top |
 | Tapping a game, "Loading" and "Could not load" text | `game.js`, `openGame()` |
@@ -13,6 +13,10 @@ Read this first, then open only the file and function you need.
 | Showing the next sum | `game.js`, `showNextSum()` |
 | Small steps after a miss | `game.js`, `startSteps()` and `showStep()` |
 | How a sum or step looks on screen | `game.js`, `showQuestion()` |
+| Hint line, "%" after an answer, "." key, tap answers, Rise and Fall | options listed at the top of `skills/setup.js` |
+| Two answers to tap | `game.js`, `showChoices()` and `pressChoice()` |
+| Rise and Fall keys | `game.js`, `pressTurn()` |
+| Answer with its unit | `game.js`, `withUnit()` |
 | Progress dots | `game.js`, `showDots()` |
 | Marking an answer | `game.js`, `checkAnswer()` |
 | Next step or sum | `game.js`, `goOn()` |
@@ -24,7 +28,7 @@ Read this first, then open only the file and function you need.
 
 ## Add a game
 
-1. Add a line to `SKILL_LIST` in `skills/setup.js`.
+1. Add a line to `SKILL_LIST` in `skills/setup.js`, under the heading that fits.
 2. Make `skills/<id>.js`. Copy the closest existing game.
 
 ## Rules
