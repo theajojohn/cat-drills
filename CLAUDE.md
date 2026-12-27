@@ -20,7 +20,8 @@ Read this first, then open only the file and function you need.
 | Progress dots | `game.js`, `showDots()` |
 | Marking an answer | `game.js`, `checkAnswer()` |
 | Next step or sum | `game.js`, `goOn()` |
-| Skip button, final score | `game.js`, `finishSum()` |
+| Skip button | `game.js`, `skipSum()` |
+| Final score | `game.js`, `finishSum()` |
 | Keypad and computer keyboard | `game.js`, `pressKey()` and the listeners at the end |
 | Screens, buttons, "Leave this round?" box | `index.html` |
 | Colours (light and dark) | `style.css`, `:root` at the top |

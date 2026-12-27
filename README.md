@@ -16,7 +16,7 @@ A small mental maths game for your phone. There are 13 games:
 - Cubes of two-digit numbers
 - Square and cube roots, and sums like 1² + 2² + … + 9²
 
-Pick a game, answer 10 questions, and see your score. If you miss one, the game asks it again in small steps, or you can skip them. Nothing is saved.
+Pick a game, answer 10 questions, and see your score. If you miss one, the game asks it again in small steps. Skip goes straight to the next question and counts as a miss. Nothing is saved.
 
 - `index.html`: the three screens
 - `style.css`: how it looks

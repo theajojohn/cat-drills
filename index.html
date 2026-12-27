@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#1f1712" media="(prefers-color-scheme: dark)">
   <title>CAT Drills</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e06a00'/><path d='M16 8v16M8 16h16' stroke='white' stroke-width='4' stroke-linecap='round'/></svg>">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
   <main>
@@ -21,14 +21,12 @@
 
     <section id="play" hidden>
       <div class="progress">
-        <button class="home" id="home-button">Home</button>
-        <span id="count"></span>
-        <div class="dots" id="dots" aria-hidden="true"></div>
-      </div>
-      <div class="help" id="help" hidden>
-        <span id="missed"></span>
+        <button id="home-button">Home</button>
         <button id="skip-button">Skip</button>
+        <span id="count"></span>
       </div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+      <p class="missed" id="missed" hidden></p>
       <div class="middle">
         <div class="sum" id="sum"></div>
         <p class="hint" id="hint" hidden></p>
@@ -62,7 +60,7 @@
     <button class="secondary" id="leave-button">Leave</button>
   </dialog>
 
-  <script src="skills/setup.js?v=11"></script>
-  <script src="game.js?v=11"></script>
+  <script src="skills/setup.js?v=12"></script>
+  <script src="game.js?v=12"></script>
 </body>
 </html>

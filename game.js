@@ -59,7 +59,7 @@ function startRound() {
 
 function showNextSum() {
   steps = [];
-  $("help").hidden = true;
+  $("missed").hidden = true;
   $("count").textContent = `${results.length + 1} of ${ROUND_LENGTH}`;
   showQuestion(questions[results.length]);
   showDots();
@@ -71,7 +71,7 @@ function startSteps() {
   stepIndex = 0;
   const text = current.text.replaceAll("\n", " ");
   $("missed").textContent = current.choices ? `Not ${typed}` : `${text} is not ${withUnit(Number(typed), tappedTurn)}`;
-  $("help").hidden = false;
+  $("missed").hidden = false;
   showStep();
 }
 
@@ -169,6 +169,12 @@ function goOn() {
   else finishSum();
 }
 
+// Goes to the next sum. A sum skipped before its first try counts as a miss.
+function skipSum() {
+  if (state === "typing" && steps.length === 0) results.push(false);
+  finishSum();
+}
+
 function finishSum() {
   clearTimeout(nextTimer);
   if (results.length < ROUND_LENGTH) {
@@ -226,7 +232,7 @@ $("home-button").addEventListener("click", () => $("leave-dialog").showModal());
 $("stay-button").addEventListener("click", () => $("leave-dialog").close());
 $("leave-button").addEventListener("click", chooseGame);
 $("next-button").addEventListener("click", goOn);
-$("skip-button").addEventListener("click", finishSum);
+$("skip-button").addEventListener("click", skipSum);
 $("keypad").addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (button) pressKey(button.dataset.key);
