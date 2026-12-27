@@ -36,6 +36,7 @@ const SKILL_LIST = [
   { id: "roots", name: "Square and cube roots", example: "√1764" },
   { heading: "Falling sums" },
   { id: "falling-add", name: "Falling addition", example: "47 + 8" },
+  { id: "falling-multiply", name: "Falling multiplication", example: "17 × 6" },
 ];
 
 // Loaded games, by id.
