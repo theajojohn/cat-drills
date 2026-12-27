@@ -1,10 +1,10 @@
 const ROUND_LENGTH = 10;
 const RIGHT_PAUSE_MS = 600;
-const MAX_DIGITS = 4;
+const MAX_DIGITS = 5;
 
-const skill = SKILLS.addTwo;
 const $ = (id) => document.getElementById(id);
 
+let skill = null;
 let questions = [];
 let results = [];
 let typed = "";
@@ -17,10 +17,15 @@ function showScreen(id) {
 function makeRound() {
   const round = [];
   while (round.length < ROUND_LENGTH) {
-    const question = skill.make();
+    const question = skill.make(round.length);
     if (!round.some((q) => q.text === question.text)) round.push(question);
   }
   return round;
+}
+
+function chooseGame() {
+  state = "start";
+  showScreen("start");
 }
 
 function startRound() {
@@ -33,7 +38,9 @@ function startRound() {
 function showQuestion() {
   state = "typing";
   typed = "";
-  $("sum").textContent = questions[results.length].text;
+  const question = questions[results.length];
+  $("sum").textContent = question.text;
+  $("sum").classList.toggle("stacked", Boolean(question.stacked));
   $("count").textContent = `${results.length + 1} of ${ROUND_LENGTH}`;
   $("answer").textContent = "";
   $("answer").className = "answer";
@@ -64,7 +71,7 @@ function checkAnswer() {
     setTimeout(goOn, RIGHT_PAUSE_MS);
   } else {
     state = "wrong";
-    $("feedback").textContent = `${question.text} = ${question.answer}`;
+    $("feedback").textContent = question.worked;
     $("keypad").hidden = true;
     $("next-button").hidden = false;
   }
@@ -88,10 +95,21 @@ function pressKey(key) {
   $("answer").textContent = typed;
 }
 
-$("skill-name").textContent = skill.name;
-$("skill-example").textContent = skill.example;
-$("start-button").addEventListener("click", startRound);
+for (const option of Object.values(SKILLS)) {
+  const button = document.createElement("button");
+  const name = document.createElement("b");
+  const example = document.createElement("span");
+  name.textContent = option.name;
+  example.textContent = option.example;
+  button.append(name, example);
+  button.addEventListener("click", () => {
+    skill = option;
+    startRound();
+  });
+  $("skills").append(button);
+}
 $("again-button").addEventListener("click", startRound);
+$("choose-button").addEventListener("click", chooseGame);
 $("next-button").addEventListener("click", goOn);
 $("keypad").addEventListener("click", (event) => {
   const button = event.target.closest("button");
@@ -101,11 +119,13 @@ $("keypad").addEventListener("click", (event) => {
 // A computer keyboard works too.
 document.addEventListener("keydown", (event) => {
   if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (state === "start") return;
+  if (state === "end" && document.activeElement.tagName === "BUTTON") return;
   if (event.key === "Enter") {
     event.preventDefault();
     if (state === "typing") pressKey("Enter");
     else if (state === "wrong") goOn();
-    else if (state === "start" || state === "end") startRound();
+    else if (state === "end") startRound();
   } else {
     pressKey(event.key);
   }

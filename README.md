@@ -1,8 +1,11 @@
 # CAT Drills
 
-A small mental maths game for your phone. The first skill is adding two numbers.
+A small mental maths game for your phone. There are two games:
 
-Tap Start, answer 10 sums, and see your score. Nothing is saved.
+- Add two numbers
+- Add big numbers in parts: thousands, then hundreds, then the last two digits
+
+Pick a game, answer 10 sums, and see your score. Nothing is saved.
 
 - `index.html`: the three screens
 - `style.css`: how it looks
