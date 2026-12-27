@@ -13,6 +13,8 @@ const SKILL_LIST = [
   { id: "add-big", name: "Add big numbers in parts", example: "2436 + 1523 + 3347" },
   { id: "subtract", name: "Subtract by counting up", example: "95 − 39" },
   { id: "multiply", name: "Multiply by splitting", example: "34 × 12" },
+  { id: "near-100", name: "Multiply close to 100", example: "97 × 96" },
+  { id: "squares", name: "Multiply using squares", example: "18 × 22" },
 ];
 
 // Loaded games, by id.

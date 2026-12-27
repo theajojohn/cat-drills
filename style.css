@@ -118,6 +118,8 @@ dialog h2 { margin: 0 0 20px; font-size: 24px; text-align: center; }
   .answer { height: 48px; margin-top: 6px; font-size: 36px; line-height: 44px; }
   .feedback { margin-top: 4px; }
   .sum.stacked.tall { font-size: 28px; }
+}
+@media (max-height: 760px) {
   .skills { gap: 8px; }
   .skills button { padding: 10px 16px; }
 }
