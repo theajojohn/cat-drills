@@ -1,10 +1,11 @@
 # CAT Drills
 
-A small mental maths game for your phone. There are three games:
+A small mental maths game for your phone. There are four games:
 
 - Add two numbers
 - Add a long list of 2-digit numbers
 - Add big numbers in parts: thousands, then hundreds, then the last two digits
+- Subtract by counting up from the smaller number
 
 Pick a game, answer 10 sums, and see your score. Nothing is saved.
 
