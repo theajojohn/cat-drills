@@ -36,6 +36,6 @@ Read this first, then open only the file and function you need.
 
 - A game file only makes questions. Buttons, scores and screens stay in the shared files.
 - After changing any `.js` or `.css`, raise every `?v=` number in `index.html`.
-- Test only the game you changed. After changing a shared file, test them all.
+- Test only what changed, once, at one phone size. After changing a shared file, test one or two games. Full test only when Ajo asks.
 - This repository is public: no private links and no questions copied from books.
 - When a function or file is added, moved or renamed, update this index.
