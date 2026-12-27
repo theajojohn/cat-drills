@@ -15,7 +15,7 @@ A small mental maths game for your phone. There are 14 games:
 - Fast squares: numbers near 50, near 100, ending in 5, and neighbours like 38² − 37²
 - Cubes of two-digit numbers
 - Square and cube roots, and sums like 1² + 2² + … + 9²
-- Falling addition: type the answer before the sum lands. Missed sums pile up, and 3 right in a row clears one. You can change the number limits
+- Falling addition: type the answer before the sum lands. Missed sums pile up, and 3 right in a row clears one. You can change the number limits and the speed
 
 In every game except the falling one, you answer 10 questions and see your score. If you miss one, the game asks it again in small steps. Skip goes straight to the next question and counts as a miss. Nothing is saved.
 

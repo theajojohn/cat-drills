@@ -4,11 +4,13 @@
 //   make(limits)  returns one sum, { text, answer }; the answer is a whole number
 //   limits   optional list of { name, from, to } that the player can change;
 //            folded: true hides the two boxes behind a Change button
-const FALL_SECONDS = 10; // from the top to the floor; a bigger number is slower
+// Seconds to fall from the top to the floor. The player picks one before starting.
+const SPEEDS = { Slow: 15, Medium: 10, Fast: 6 };
 const ROWS = 8; // how many blocks fit in the height of the screen
 const PILE_LIMIT = 6; // the game ends when this many are in the pile
 const CLEAR_AFTER = 3; // right answers in a row that clear the lowest block
 
+let speed = "Medium";
 let fallingSum = null; // { text, answer, block, row }
 let fallingTyped = "";
 let pile = []; // blocks on the floor, lowest first
@@ -19,18 +21,28 @@ let lastFrame = 0;
 let frameId = 0;
 let wrongTimer = 0;
 
+// The screen before a falling game: number limits, if it has any, and speed.
 function openFalling() {
-  if (skill.limits) showLimits();
-  else startFalling();
-}
-
-// The screen for changing the number limits.
-function showLimits() {
   state = "limits";
   $("limits-title").textContent = SKILL_LIST.find((option) => SKILLS[option.id] === skill).name;
-  $("limit-list").replaceChildren(...skill.limits.map(makeLimitRow));
+  $("limit-list").replaceChildren(...(skill.limits ?? []).map(makeLimitRow));
+  showSpeeds();
   showScreen("limits");
   window.scrollTo(0, 0);
+}
+
+function showSpeeds() {
+  $("speeds").replaceChildren(...Object.keys(SPEEDS).map((name) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = name;
+    button.setAttribute("aria-pressed", name === speed);
+    button.addEventListener("click", () => {
+      speed = name;
+      for (const other of $("speeds").children) other.setAttribute("aria-pressed", other === button);
+    });
+    return button;
+  }));
 }
 
 function makeLimitRow(limit) {
@@ -121,7 +133,7 @@ function moveBlock(now) {
   // The game waits while the "Leave this round?" box is open.
   if (!$("leave-dialog").open) {
     const floor = ROWS - 1 - pile.length;
-    fallingSum.row = Math.min(fallingSum.row + (seconds * (ROWS - 1)) / FALL_SECONDS, floor);
+    fallingSum.row = Math.min(fallingSum.row + (seconds * (ROWS - 1)) / SPEEDS[speed], floor);
     fallingSum.block.style.top = `${(fallingSum.row / ROWS) * 100}%`;
     if (fallingSum.row === floor) landBlock();
   }

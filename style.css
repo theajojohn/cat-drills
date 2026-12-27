@@ -139,6 +139,9 @@ dialog h2 { margin: 0 0 20px; font-size: 24px; text-align: center; }
   text-align: center;
 }
 .boxes input:focus-visible { outline: 3px solid var(--main); }
+.speeds { width: 100%; margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.speeds button { height: 48px; font-size: 18px; }
+.speeds [aria-pressed="true"] { background: var(--main); border-color: var(--main); color: var(--on-main); font-weight: 600; }
 .field { position: relative; flex: 1; min-height: 0; margin-top: 10px; overflow: hidden; border-bottom: 3px solid var(--line); }
 #pile-line { position: absolute; left: 0; right: 0; border-top: 2px dashed var(--line); }
 .block {
