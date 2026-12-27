@@ -1,6 +1,6 @@
 # CAT Drills
 
-A small mental maths game for your phone. There are 13 games:
+A small mental maths game for your phone. There are 14 games:
 
 - Add two numbers
 - Add a long list of 2-digit numbers
@@ -15,12 +15,14 @@ A small mental maths game for your phone. There are 13 games:
 - Fast squares: numbers near 50, near 100, ending in 5, and neighbours like 38² − 37²
 - Cubes of two-digit numbers
 - Square and cube roots, and sums like 1² + 2² + … + 9²
+- Falling addition: type the answer before the sum lands. Missed sums pile up, and 3 right in a row clears one. You can change the number limits
 
-Pick a game, answer 10 questions, and see your score. If you miss one, the game asks it again in small steps. Skip goes straight to the next question and counts as a miss. Nothing is saved.
+In every game except the falling one, you answer 10 questions and see your score. If you miss one, the game asks it again in small steps. Skip goes straight to the next question and counts as a miss. Nothing is saved.
 
-- `index.html`: the three screens
+- `index.html`: the screens
 - `style.css`: how it looks
 - `skills/`: one file per game, loaded only when you pick it. `setup.js` has the list and explains how to add one
 - `game.js`: runs a round
+- `falling.js`: runs a falling game
 
 To play it on your computer, open `index.html` in a browser.

@@ -14,6 +14,8 @@
 //   point    true to show a "." key, for decimal answers
 //   choices  two answers to tap instead of the keypad; answer is one of them
 //   turn     "Rise" or "Fall": those two keys replace OK, and the tapped one must match
+//
+// Falling games work differently: see the top of falling.js.
 const SKILL_LIST = [
   { heading: "Add and subtract" },
   { id: "add-two", name: "Add two numbers", example: "78 + 86" },
@@ -32,6 +34,8 @@ const SKILL_LIST = [
   { id: "fast-squares", name: "Fast squares", example: "57²" },
   { id: "cubes", name: "Cubes", example: "23³" },
   { id: "roots", name: "Square and cube roots", example: "√1764" },
+  { heading: "Falling sums" },
+  { id: "falling-add", name: "Falling addition", example: "47 + 8" },
 ];
 
 // Loaded games, by id.

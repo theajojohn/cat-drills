@@ -23,6 +23,12 @@ Read this first, then open only the file and function you need.
 | Skip button | `game.js`, `skipSum()` |
 | Final score | `game.js`, `finishSum()` |
 | Keypad and computer keyboard | `game.js`, `pressKey()` and the listeners at the end |
+| Falling games: speed, height of the pile, rights in a row to clear | `falling.js`, constants at the top |
+| Falling games: number limits screen | `falling.js`, `showLimits()` and `makeLimitRow()` |
+| Falling games: falling, landing, bursting, clearing | `falling.js`, `moveBlock()`, `landBlock()`, `burstBlock()`, `clearLowest()` |
+| Falling games: checking what is typed | `falling.js`, `pressFallingKey()` |
+| Falling games: score and missed sums at the end | `falling.js`, `endFalling()` |
+| Choosing between a round and a falling game | `game.js`, `playSkill()` and `playAgain()` |
 | Screens, buttons, "Leave this round?" box | `index.html` |
 | Colours (light and dark) | `style.css`, `:root` at the top |
 | Sizes and layout | `style.css` |
@@ -30,7 +36,7 @@ Read this first, then open only the file and function you need.
 ## Add a game
 
 1. Add a line to `SKILL_LIST` in `skills/setup.js`, under the heading that fits.
-2. Make `skills/<id>.js`. Copy the closest existing game.
+2. Make `skills/<id>.js`. Copy the closest existing game. For a falling game, copy `skills/falling-add.js`; `falling.js` does the rest.
 
 ## Rules
 

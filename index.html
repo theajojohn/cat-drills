@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#1f1712" media="(prefers-color-scheme: dark)">
   <title>CAT Drills</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23e06a00'/><path d='M16 8v16M8 16h16' stroke='white' stroke-width='4' stroke-linecap='round'/></svg>">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
   <main>
@@ -45,9 +45,42 @@
       <button class="primary" id="next-button" hidden>Next</button>
     </section>
 
+    <section id="limits" hidden>
+      <div class="progress">
+        <button id="limits-home">Home</button>
+      </div>
+      <form id="limits-form">
+        <div class="middle">
+          <h1 id="limits-title"></h1>
+          <p>Missed sums pile up. 3 right in a row clears one.</p>
+          <div id="limit-list"></div>
+        </div>
+        <button class="primary">Start</button>
+      </form>
+    </section>
+
+    <section id="falling" hidden>
+      <div class="progress">
+        <button id="falling-home">Home</button>
+        <span id="falling-score" role="status"></span>
+      </div>
+      <div class="field" id="field"><i id="pile-line"></i></div>
+      <div class="answer" id="falling-answer" aria-label="Your answer"></div>
+      <div class="keypad" id="falling-keypad">
+        <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button><button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button><button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+        <div class="last-row">
+          <button data-key="Backspace">Del</button><button data-key="0">0</button>
+        </div>
+      </div>
+    </section>
+
     <section id="end" hidden>
       <div class="middle">
         <h1 id="score"></h1>
+        <div id="missed-box" hidden>
+          <p>Sums you missed</p>
+          <ul id="missed-sums"></ul>
+        </div>
       </div>
       <button class="primary" id="again-button">Play again</button>
       <button class="secondary" id="choose-button">Choose another game</button>
@@ -60,7 +93,8 @@
     <button class="secondary" id="leave-button">Leave</button>
   </dialog>
 
-  <script src="skills/setup.js?v=12"></script>
-  <script src="game.js?v=12"></script>
+  <script src="skills/setup.js?v=13"></script>
+  <script src="game.js?v=13"></script>
+  <script src="falling.js?v=13"></script>
 </body>
 </html>

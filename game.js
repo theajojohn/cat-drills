@@ -13,10 +13,10 @@ let stepIndex = 0;
 let typed = "";
 let tappedTurn = ""; // Rise or Fall, for sums that ask for one
 let nextTimer = 0;
-let state = "start"; // start, loading, typing, right, missed, wrong, end
+let state = "start"; // start, loading, typing, right, missed, wrong, end, and limits, falling (falling.js)
 
 function showScreen(id) {
-  for (const name of ["start", "play", "end"]) $(name).hidden = name !== id;
+  for (const name of ["start", "play", "limits", "falling", "end"]) $(name).hidden = name !== id;
 }
 
 function makeRound() {
@@ -34,12 +34,23 @@ async function openGame(id) {
   $("pick").textContent = "Loading…";
   try {
     skill = await loadSkill(id);
-    startRound();
+    playSkill();
   } catch {
     state = "start";
     $("pick").textContent = "Could not load the game. Check your internet and tap again.";
     window.scrollTo(0, 0);
   }
+}
+
+// Falling games run in falling.js, all others here.
+function playSkill() {
+  if (skill.falling) openFalling();
+  else startRound();
+}
+
+function playAgain() {
+  if (skill.falling) startFalling();
+  else startRound();
 }
 
 function chooseGame() {
@@ -183,6 +194,7 @@ function finishSum() {
     state = "end";
     $("leave-dialog").close();
     $("score").textContent = `${results.filter(Boolean).length} out of ${ROUND_LENGTH}`;
+    $("missed-box").hidden = true;
     showScreen("end");
   }
 }
@@ -226,7 +238,7 @@ for (const option of SKILL_LIST) {
   button.addEventListener("click", () => openGame(option.id));
   $("skills").append(button);
 }
-$("again-button").addEventListener("click", startRound);
+$("again-button").addEventListener("click", playAgain);
 $("choose-button").addEventListener("click", chooseGame);
 $("home-button").addEventListener("click", () => $("leave-dialog").showModal());
 $("stay-button").addEventListener("click", () => $("leave-dialog").close());
@@ -241,7 +253,7 @@ $("keypad").addEventListener("click", (event) => {
 // A computer keyboard works too.
 document.addEventListener("keydown", (event) => {
   if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
-  if (state === "start" || state === "loading" || $("leave-dialog").open) return;
+  if (["start", "loading", "limits", "falling"].includes(state) || $("leave-dialog").open) return;
   if (state === "end" && document.activeElement.tagName === "BUTTON") return;
   if (state === "typing" && current.choices) {
     // 1 and 2 pick an answer. Enter works on the button in focus.
@@ -255,7 +267,7 @@ document.addEventListener("keydown", (event) => {
     event.preventDefault();
     if (state === "typing") pressKey("Enter");
     else if (state === "wrong") goOn();
-    else if (state === "end") startRound();
+    else if (state === "end") playAgain();
   } else {
     pressKey(event.key);
   }
