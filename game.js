@@ -41,6 +41,7 @@ function showQuestion() {
   const question = questions[results.length];
   $("sum").textContent = question.text;
   $("sum").classList.toggle("stacked", Boolean(question.stacked));
+  $("sum").classList.toggle("tall", question.text.split("\n").length > 3);
   $("count").textContent = `${results.length + 1} of ${ROUND_LENGTH}`;
   $("answer").textContent = "";
   $("answer").className = "answer";
