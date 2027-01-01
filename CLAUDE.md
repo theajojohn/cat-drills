@@ -27,7 +27,7 @@ Read this first, then open only the file and function you need.
 | Falling games: screen before the game (number limits, Tap or Type, speed) | `falling.js`, `openFalling()`, `makeLimitRow()` and `showPicks()` |
 | Falling games: falling, landing, bursting, clearing | `falling.js`, `fallSeconds()`, `moveBlock()`, `landBlock()`, `burstBlock()`, `clearLowest()` |
 | Falling games: three answers to tap | `falling.js`, `showFallingChoices()` and `tapFallingChoice()` |
-| Falling multiplication: the two wrong answers | `skills/falling-multiply.js`, `wrongAnswers()` |
+| Falling games: the two wrong answers | `skills/falling-add.js` or `skills/falling-multiply.js`, `wrongAnswers()` |
 | Falling games: checking what is typed | `falling.js`, `pressFallingKey()` |
 | Falling games: score and missed sums at the end | `falling.js`, `endFalling()` |
 | Choosing between a round and a falling game | `game.js`, `playSkill()` and `playAgain()` |
