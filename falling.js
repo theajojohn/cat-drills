@@ -4,6 +4,8 @@
 //   make(limits)  returns one sum, { text, answer }; the answer is a whole number
 //   limits   optional list of { name, from, to } that the player can change;
 //            folded: true hides the two boxes behind a Change button
+//   wrongAnswers(sum)  optional; returns two wrong answers. With it, the player
+//            can pick Tap (three answers to choose from) or Type before the game
 // Seconds to fall from the top to the floor at the start. The player picks one.
 const SPEEDS = { Slow: 15, Medium: 10, Fast: 6 };
 const FASTER_EVERY = 5; // right answers before the sums fall faster
@@ -12,9 +14,12 @@ const FASTEST_SECONDS = 3;
 const ROWS = 8; // how many blocks fit in the height of the screen
 const PILE_LIMIT = 6; // the game ends when this many are in the pile
 const CLEAR_AFTER = 3; // right answers in a row that clear the lowest block
+const TAP_GUARD_MS = 250; // a double tap must not answer the next sum too
 
 let speed = "Medium";
-let fallingSum = null; // { text, answer, block, row }
+let answerBy = "Tap"; // Tap or Type, for games with wrongAnswers
+let fallingSum = null; // { text, answer, block, row }, and choices when tapping
+let choicesShownAt = 0;
 let fallingTyped = "";
 let pile = []; // blocks on the floor, lowest first
 let missedSums = [];
@@ -24,25 +29,29 @@ let lastFrame = 0;
 let frameId = 0;
 let wrongTimer = 0;
 
-// The screen before a falling game: number limits, if it has any, and speed.
+// The screen before a falling game: number limits and Tap or Type,
+// if it has them, and speed.
 function openFalling() {
   state = "limits";
   $("limits-title").textContent = SKILL_LIST.find((option) => SKILLS[option.id] === skill).name;
   $("limit-list").replaceChildren(...(skill.limits ?? []).map(makeLimitRow));
-  showSpeeds();
+  showPicks("answer-by", ["Tap", "Type"], answerBy, (name) => { answerBy = name; });
+  $("answer-by").hidden = !skill.wrongAnswers;
+  showPicks("speeds", Object.keys(SPEEDS), speed, (name) => { speed = name; });
   showScreen("limits");
   window.scrollTo(0, 0);
 }
 
-function showSpeeds() {
-  $("speeds").replaceChildren(...Object.keys(SPEEDS).map((name) => {
+// A row of buttons with one picked.
+function showPicks(id, names, picked, onPick) {
+  $(id).replaceChildren(...names.map((name) => {
     const button = document.createElement("button");
     button.type = "button";
     button.textContent = name;
-    button.setAttribute("aria-pressed", name === speed);
+    button.setAttribute("aria-pressed", name === picked);
     button.addEventListener("click", () => {
-      speed = name;
-      for (const other of $("speeds").children) other.setAttribute("aria-pressed", other === button);
+      onPick(name);
+      for (const other of $(id).children) other.setAttribute("aria-pressed", other === button);
     });
     return button;
   }));
@@ -91,6 +100,10 @@ function makeLimitBox(limit, end) {
   return box;
 }
 
+function isTapping() {
+  return Boolean(skill.wrongAnswers) && answerBy === "Tap";
+}
+
 function startFalling() {
   for (const limit of skill.limits ?? []) {
     if (limit.from > limit.to) [limit.from, limit.to] = [limit.to, limit.from];
@@ -104,6 +117,9 @@ function startFalling() {
   $("field").querySelectorAll(".block").forEach((block) => block.remove());
   $("pile-line").style.top = `${((ROWS - PILE_LIMIT) / ROWS) * 100}%`;
   $("falling-score").textContent = "Score 0";
+  $("falling-answer").hidden = isTapping();
+  $("falling-keypad").hidden = isTapping();
+  $("falling-choices").hidden = !isTapping();
   showScreen("falling");
   dropNext();
   cancelAnimationFrame(frameId);
@@ -126,6 +142,33 @@ function dropNext() {
   $("field").append(block);
   fallingSum = { ...sum, block, row: 0 };
   showTyped("");
+  if (isTapping()) showFallingChoices();
+}
+
+// Three answers in random order.
+function showFallingChoices() {
+  const choices = [fallingSum.answer, ...skill.wrongAnswers(fallingSum)];
+  for (let i = choices.length - 1; i > 0; i--) {
+    const j = randomBetween(0, i);
+    [choices[i], choices[j]] = [choices[j], choices[i]];
+  }
+  fallingSum.choices = choices;
+  choicesShownAt = performance.now();
+  $("falling-choices").replaceChildren(...choices.map((choice) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = choice;
+    button.addEventListener("click", () => tapFallingChoice(choice));
+    return button;
+  }));
+}
+
+// A wrong tap is a miss at once, so tapping all three doesn't help.
+function tapFallingChoice(choice) {
+  if (state !== "falling" || $("leave-dialog").open) return;
+  if (performance.now() - choicesShownAt < TAP_GUARD_MS) return;
+  if (choice === fallingSum.answer) burstBlock();
+  else landBlock();
 }
 
 function fallSeconds() {
@@ -153,6 +196,7 @@ function landBlock() {
   const { text, answer, block } = fallingSum;
   block.textContent = `${text} = ${answer}`;
   block.classList.add("landed");
+  block.style.top = `${((ROWS - 1 - pile.length) / ROWS) * 100}%`;
   pile.push(block);
   missedSums.push(block.textContent);
   inARow = 0;
@@ -207,6 +251,12 @@ function showTyped(text) {
 // There is no OK key: the answer is checked once it has enough digits.
 function pressFallingKey(key) {
   if (state !== "falling" || $("leave-dialog").open) return;
+  if (isTapping()) {
+    // On a computer keyboard, 1, 2 and 3 pick an answer.
+    const choice = fallingSum.choices[Number(key) - 1];
+    if (choice !== undefined) tapFallingChoice(choice);
+    return;
+  }
   if (key === "Backspace") return showTyped(fallingTyped.slice(0, -1));
   if (!/^[0-9]$/.test(key)) return;
   showTyped(fallingTyped + key);
